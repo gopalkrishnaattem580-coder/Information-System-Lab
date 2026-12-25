@@ -1,0 +1,25 @@
+|--- Delivery speed <= 0.50
+|   |--- Price and charges <= 0.50
+|   |   |--- Discounts <= 0.50
+|   |   |   |--- Product quality <= 0.50
+|   |   |   |   |--- Customer service <= -0.50
+|   |   |   |   |   |--- value: [1.15]
+|   |   |   |   |--- Customer service >  -0.50
+|   |   |   |   |   |--- value: [1.68]
+|   |   |   |--- Product quality >  0.50
+|   |   |   |   |--- value: [4.23]
+|   |   |--- Discounts >  0.50
+|   |   |   |--- value: [3.89]
+|   |--- Price and charges >  0.50
+|   |   |--- Product quality <= 0.50
+|   |   |   |--- value: [4.13]
+|   |   |--- Product quality >  0.50
+|   |   |   |--- value: [4.60]
+|--- Delivery speed >  0.50
+|   |--- Product quality <= 0.50
+|   |   |--- Price and charges <= 0.50
+|   |   |   |--- value: [4.64]
+|   |   |--- Price and charges >  0.50
+|   |   |   |--- value: [4.72]
+|   |--- Product quality >  0.50
+|   |   |--- value: [4.85]
