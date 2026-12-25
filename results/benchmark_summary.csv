@@ -1,0 +1,7 @@
+model,train_rmse,test_rmse,test_r2,test_rmse_sd_over_seeds
+XGBoost,0.553,2.385,0.574,0.011
+ANN,0.459,2.524,0.522,0.054
+PINN,0.595,2.582,0.497,0.094
+Random Forest,0.315,2.589,0.484,0.006
+PLS,1.16,2.768,0.425,
+Stepwise,1.078,3.402,0.132,
