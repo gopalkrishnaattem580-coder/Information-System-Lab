@@ -1,6 +1,6 @@
 # Quick-commerce: what drives satisfaction, and who may leave?
 
-Reviews of Zepto, Blinkit, Instamart and JioMart, plus a small customer survey, analysed in R and Python.
+Reviews of Zepto, Blinkit, Instamart and JioMart, plus a published customer survey, analysed in R and Python.
 
 | Question | Answer | Where |
 | --- | --- | --- |
