@@ -1,8 +1,9 @@
 ,PC1,PC2,PC3,PC4
-Order frequency,0.023,0.702,-0.078,0.282
-Spend per order,0.103,-0.087,-0.63,0.696
-Impulse buying,-0.095,0.196,0.728,0.521
-Speed importance,0.026,0.663,-0.215,-0.386
-Overall satisfaction,0.595,-0.021,0.079,0.016
-Product quality,0.563,-0.094,0.082,-0.111
-Delivery reliability,0.554,0.108,0.088,0.062
+Order frequency,-0.001,0.574,0.277,0.668
+Spend per order,0.065,-0.113,0.762,-0.465
+Impulse buying,-0.033,0.63,0.295,-0.285
+Speed importance,-0.039,0.508,-0.502,-0.503
+Overall satisfaction,0.534,0.019,-0.021,0.025
+Product quality,0.483,0.025,-0.027,-0.02
+Delivery reliability,0.496,0.041,-0.051,-0.036
+Price and value,0.478,0.013,-0.02,0.033

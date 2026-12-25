@@ -1,9 +1,10 @@
-"""segments.py - customer segments and churn risk from the survey.
+"""segments.py - the same questions asked of a published survey, with a check of the survey itself.
 
-Input   data/survey.xlsx: respondent-level survey on quick commerce in India (Mendeley Data cw88nb7822, CC BY 4.0).
-        This run uses a published 150-record random sample of it, with 99 current users who gave ratings.
+Input   data/survey_full.xlsx: Data.xlsx from Mendeley Data cw88nb7822 (Ashish Chandra, CC BY 4.0), 1,263 records
+Step 0  do the answers behave like real answers? Pairs that should agree (for example items per order and
+        spend per order) are tested first. They mostly do not, so read everything below with that in mind.
 Step 1  drivers of overall satisfaction (linear regression, decision tree, random forest; repeated cross-validation)
-Step 2  PCA on seven standardised habits and ratings, then K-means and Ward hierarchical clustering
+Step 2  PCA on eight standardised habits and ratings, then K-means and Ward hierarchical clustering
 Step 3  churn risk = not likely to use the service in the next three months. This answer is kept out of the
         clustering, so the segments can be tested against it.
 """
@@ -19,6 +20,7 @@ from sklearn.cluster import AgglomerativeClustering, KMeans
 from sklearn.decomposition import PCA
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.model_selection import RepeatedKFold, cross_val_score
@@ -29,30 +31,53 @@ OUT = Path("results"); OUT.mkdir(exist_ok=True)
 SEED = 42
 RATINGS = {"Order Frequency": "Order frequency", "Order Spend": "Spend per order", "Spontaneous Frequency": "Impulse buying",
            "Fast Delivery Importance": "Speed importance", "Overall Satisfaction": "Overall satisfaction",
-           "Product Quality Satisfaction": "Product quality", "Delivery Reliability Satisfaction": "Delivery reliability"}
+           "Product Quality Satisfaction": "Product quality", "Delivery Reliability Satisfaction": "Delivery reliability",
+           "Value Money Satisfaction": "Price and value"}
 FACTORS = {"Factor Delivery Speed": "Chose for speed", "Factor Discounts Coupon": "Chose for discounts",
            "Factor Lower Prices": "Chose for low prices", "Factor Product Availability": "Chose for availability",
            "Factor App Usability": "Chose for easy app"}
 
 
 def load():
-    d = pd.read_excel("data/survey.xlsx", sheet_name=0).rename(columns=lambda c: c.strip())
-    d = d[(d["Order Frequency"] > 1) & (d["Overall Satisfaction"] <= 5)]        # 6 means "not applicable, never used"
-    d = d.rename(columns=RATINGS | FACTORS | {"Next 3 Month Use": "intention"})
-    return d.reset_index(drop=True)
+    raw = pd.read_excel("data/survey_full.xlsx").rename(columns=lambda c: " ".join(c.split())).apply(pd.to_numeric)
+    d = raw[raw["Order Frequency"] > 1]                                         # current users; others were not asked for ratings
+    return raw, d.rename(columns=RATINGS | FACTORS | {"Next 3 Month Use": "intention"}).reset_index(drop=True)
+
+
+def check_answers(raw):
+    """Pairs that go together for real shoppers, and answers that contradict each other."""
+    u = raw[raw["Order Frequency"] > 1]
+    pairs = [("Items per Order", "Order Spend"), ("Order Spend", "Monthly Spend"), ("Order Frequency", "Monthly Spend"),
+             ("Personal Income", "Monthly Spend"), ("Spontaneous Frequency", "Unplanned Purchase"),
+             ("Discount Overspend", "Factor Discounts Coupon"), ("Problem Late Delivery", "Delivery Reliability Satisfaction"),
+             ("Problem Higher Price", "Value Money Satisfaction"), ("Overall Satisfaction", "Next 3 Month Use")]
+    rows = []
+    for a, b in pairs:
+        x = u[(u["Items per Order"] <= 5) | ("Items per Order" not in (a, b))]  # 6 = "varies considerably"
+        x = x[(x["Personal Income"] < 8) | ("Personal Income" not in (a, b))]   # 8 = "prefer not to say"
+        x = x[(x["Monthly Spend"] < 8) | ("Monthly Spend" not in (a, b))]
+        r = stats.spearmanr(x[a], x[b]); rows.append(dict(first=a, second=b, users=len(x), rho=r[0], p=r[1]))
+    t = pd.DataFrame(rows); t.to_csv(OUT / "survey_checks.csv", index=False); print(t.round(3).to_string())
+    names = ["Blinkit", "Zepto", "Swiggy Instamart", "BigBasket BBNow", "Flipkart Minutes", "Amazon Rapid"]
+    odd = pd.concat([(raw["Used " + n] == 1) & (raw["Aware " + n] == 0) for n in names], axis=1).any(axis=1)
+    print("people who used a platform they say they do not know:", odd.sum(), "of", (raw["Used Never Used"] == 0).sum(), "| retired aged 18 to 24:",
+          ((raw["Age Group"] == 1) & (raw.Occupation == 7)).sum(), "of", (raw.Occupation == 7).sum(), "retired")
 
 
 def satisfaction_drivers(d):
-    cols = ["Product quality", "Delivery reliability", "Speed importance", "Order frequency", "Spend per order"] + list(FACTORS.values())
+    cols = ["Product quality", "Delivery reliability", "Price and value", "Discount Overspend", "Speed importance", "Order frequency", "Spend per order"] + list(FACTORS.values())
     X, y = d[cols], d["Overall satisfaction"]
-    cv = RepeatedKFold(n_splits=5, n_repeats=10, random_state=SEED)
+    cv = RepeatedKFold(n_splits=5, n_repeats=4, random_state=SEED)
     models = {"Average only": DummyRegressor(), "Linear regression": LinearRegression(),
-              "Decision tree": DecisionTreeRegressor(max_depth=3, min_samples_leaf=8, random_state=SEED),
+              "Decision tree": DecisionTreeRegressor(max_depth=3, min_samples_leaf=20, random_state=SEED),
               "Random forest": RandomForestRegressor(200, min_samples_leaf=5, max_features=4, random_state=SEED)}
     r = pd.DataFrame([dict(model=n, users=len(d), cv_r2=cross_val_score(m, X, y, cv=cv, scoring="r2", n_jobs=-1).mean(),
                            cv_mae=-cross_val_score(m, X, y, cv=cv, scoring="neg_mean_absolute_error", n_jobs=-1).mean())
                       for n, m in models.items()])
     r.to_csv(OUT / "survey_models.csv", index=False); print(r.round(3).to_string())
+    imp = pd.DataFrame({n: permutation_importance(m.fit(X, y), X, y, n_repeats=10, random_state=SEED).importances_mean
+                        for n, m in models.items() if n != "Average only"}, index=cols)
+    imp = imp / imp.sum(); imp.rename_axis("factor").to_csv(OUT / "survey_importance.csv"); print(imp.round(3).to_string())
     c = pd.DataFrame([dict(factor=k, rho=stats.spearmanr(d[k], y)[0], p=stats.spearmanr(d[k], y)[1],
                            rho_intention=stats.spearmanr(d[k], d.intention)[0], p_intention=stats.spearmanr(d[k], d.intention)[1]) for k in cols])
     c.loc[len(c)] = ["Overall satisfaction", 1.0, 0.0, *stats.spearmanr(y, d.intention)]
@@ -67,14 +92,14 @@ def segments(d):
     P = pca.transform(Z)[:, :n]
     print("variance explained", cum.round(3), "-> components kept", n)
     pd.DataFrame(pca.components_[:n].T, index=RATINGS.values(), columns=[f"PC{i+1}" for i in range(n)]).round(3).to_csv(OUT / "pca_loadings.csv")
-    pd.DataFrame(dict(component=np.arange(1, 8), cumulative=cum)).to_csv(OUT / "pca_variance.csv", index=False)
+    pd.DataFrame(dict(component=np.arange(1, len(cum) + 1), cumulative=cum)).to_csv(OUT / "pca_variance.csv", index=False)
 
     rng, rows, labels = np.random.default_rng(SEED), [], {}
     for k in range(2, 7):
         km = KMeans(k, n_init=50, random_state=SEED).fit(P)
         wd = AgglomerativeClustering(k).fit_predict(P)
         stab = []
-        for _ in range(100):                                                    # does the split survive resampling?
+        for _ in range(40):                                                    # does the split survive resampling?
             i = rng.choice(len(P), int(0.8 * len(P)), replace=False)
             stab.append(adjusted_rand_score(km.labels_[i], KMeans(k, n_init=10, random_state=SEED).fit_predict(P[i])))
         labels[k] = km.labels_
@@ -102,9 +127,9 @@ def figure(d, P, prof):
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.4), gridspec_kw=dict(width_ratios=[1, 1.25]))
     for s, m in (("Satisfied", "o"), ("Lukewarm", "s")):
         i = (d.segment == s).to_numpy()
-        ax[0].scatter(P[i, 0], P[i, 1], s=38, c=colour[s], marker=m, edgecolor="white", linewidth=0.8, label=f"{s} ({i.sum()})")
+        ax[0].scatter(P[i, 0], P[i, 1], s=16, c=colour[s], marker=m, alpha=0.6, label=f"{s} ({i.sum()})")
     ax[0].set(xlabel="Component 1 (satisfaction)", ylabel="Component 2 (habits)"); ax[0].legend(frameon=False, loc="best")
-    ax[0].set_title("99 users in two groups", loc="left", fontweight="bold")
+    ax[0].set_title(f"{len(d)} users in two groups", loc="left", fontweight="bold")
     rows = list(RATINGS.values())[::-1]
     for y, r in enumerate(rows):
         ax[1].plot(prof.loc[r, ["Lukewarm", "Satisfied"]], [y, y], color="#d5d5d0", lw=2, zorder=1)
@@ -118,7 +143,8 @@ def figure(d, P, prof):
 
 
 if __name__ == "__main__":
-    users = load()
-    print("current users with ratings:", len(users), " not likely to continue:", (users.intention <= 3).sum())
+    everyone, users = load()
+    check_answers(everyone)
+    print("current users:", len(users), " not likely to continue:", (users.intention <= 3).sum())
     satisfaction_drivers(users)
     figure(*segments(users))
