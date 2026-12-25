@@ -1,0 +1,15 @@
+scheme,inputs,rmse_mm,r2
+baseline,reading 30 days ago,2.198,0.653
+baseline,same day last year,1.878,0.736
+cv,+ FEM (hybrid),0.695,
+cv,+ air temperature,0.715,
+cv,notebook inputs,0.953,
+fixed,+ FEM (hybrid),2.34,0.588
+fixed,+ air temperature,2.361,0.58
+fixed,notebook inputs,2.476,0.537
+updated,+ FEM (hybrid),1.549,0.815
+updated,+ air temperature,1.566,0.811
+updated,notebook inputs,1.638,0.801
+updated + offset,+ FEM (hybrid),1.408,0.849
+updated + offset,+ air temperature,1.429,0.844
+updated + offset,notebook inputs,1.567,0.817

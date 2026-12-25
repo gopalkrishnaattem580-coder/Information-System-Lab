@@ -1,0 +1,8 @@
+,rank_correlation
+start tan_phi,0.619
+loss cohesion,-0.456
+start cohesion,0.348
+loss tan_phi,-0.307
+start density,0.146
+start drain,-0.017
+loss drain,-0.013

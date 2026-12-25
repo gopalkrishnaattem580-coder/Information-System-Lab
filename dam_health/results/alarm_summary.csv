@@ -1,0 +1,5 @@
+rule,k,limit_mm,alarms_per_year,step 3 mm,step 3 mm delay,step 5 mm,step 5 mm delay,drift 5 mm in 60 days,drift 5 mm in 60 days delay
+fixed limit,1.78,6.617,4.333,0.275,0.5,0.434,0.0,0.398,27.7
+model limit,3.28,2.032,5.467,0.862,0.0,0.89,0.0,0.916,20.0
+model + filter,2.04,1.265,2.067,0.68,2.0,0.664,2.0,0.804,18.2
+neighbours + filter,2.32,0.997,1.4,0.925,2.0,0.923,2.0,0.965,14.2

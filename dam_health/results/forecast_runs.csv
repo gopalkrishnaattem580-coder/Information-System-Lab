@@ -1,0 +1,191 @@
+point,inputs,seed,scheme,rmse_mm,r2
+J23,notebook inputs,0,cv,0.836,
+J23,notebook inputs,0,fixed,2.478,0.3655
+J23,notebook inputs,0,updated,1.5648,0.747
+J23,notebook inputs,0,updated + offset,1.4946,0.7692
+J23,notebook inputs,1,cv,0.8386,
+J23,notebook inputs,1,fixed,2.4456,0.3821
+J23,notebook inputs,1,updated,1.4527,0.782
+J23,notebook inputs,1,updated + offset,1.3907,0.8002
+J23,notebook inputs,2,cv,0.8107,
+J23,notebook inputs,2,fixed,2.4758,0.3667
+J23,notebook inputs,2,updated,1.5673,0.7462
+J23,notebook inputs,2,updated + offset,1.4891,0.7709
+J23,+ air temperature,0,cv,0.6173,
+J23,+ air temperature,0,fixed,2.2542,0.475
+J23,+ air temperature,0,updated,1.5919,0.7382
+J23,+ air temperature,0,updated + offset,1.4112,0.7942
+J23,+ air temperature,1,cv,0.6292,
+J23,+ air temperature,1,fixed,2.3547,0.4271
+J23,+ air temperature,1,updated,1.6125,0.7313
+J23,+ air temperature,1,updated + offset,1.47,0.7767
+J23,+ air temperature,2,cv,0.614,
+J23,+ air temperature,2,fixed,2.3051,0.451
+J23,+ air temperature,2,updated,1.5915,0.7383
+J23,+ air temperature,2,updated + offset,1.4483,0.7833
+J23,+ FEM (hybrid),0,cv,0.6022,
+J23,+ FEM (hybrid),0,fixed,2.262,0.4713
+J23,+ FEM (hybrid),0,updated,1.579,0.7424
+J23,+ FEM (hybrid),0,updated + offset,1.4321,0.7881
+J23,reading 30 days ago,0,baseline,1.8603,0.6424
+J23,same day last year,0,baseline,1.74,0.6872
+J23,+ FEM (hybrid),1,cv,0.6012,
+J23,+ FEM (hybrid),1,fixed,2.2952,0.4557
+J23,+ FEM (hybrid),1,updated,1.5848,0.7405
+J23,+ FEM (hybrid),1,updated + offset,1.4065,0.7956
+J23,+ FEM (hybrid),2,cv,0.5941,
+J23,+ FEM (hybrid),2,fixed,2.2973,0.4547
+J23,+ FEM (hybrid),2,updated,1.5775,0.7429
+J23,+ FEM (hybrid),2,updated + offset,1.4264,0.7898
+J33,notebook inputs,0,cv,0.9024,
+J33,notebook inputs,0,fixed,2.3308,0.5355
+J33,notebook inputs,0,updated,1.5487,0.795
+J33,notebook inputs,0,updated + offset,1.5179,0.803
+J33,notebook inputs,1,cv,0.9229,
+J33,notebook inputs,1,fixed,2.298,0.5485
+J33,notebook inputs,1,updated,1.4921,0.8097
+J33,notebook inputs,1,updated + offset,1.5042,0.8066
+J33,notebook inputs,2,cv,0.8879,
+J33,notebook inputs,2,fixed,2.2984,0.5484
+J33,notebook inputs,2,updated,1.5247,0.8012
+J33,notebook inputs,2,updated + offset,1.4937,0.8093
+J33,+ air temperature,0,cv,0.6746,
+J33,+ air temperature,0,fixed,2.2241,0.5771
+J33,+ air temperature,0,updated,1.5056,0.8062
+J33,+ air temperature,0,updated + offset,1.3694,0.8397
+J33,+ air temperature,1,cv,0.6847,
+J33,+ air temperature,1,fixed,2.1907,0.5897
+J33,+ air temperature,1,updated,1.4807,0.8126
+J33,+ air temperature,1,updated + offset,1.3698,0.8396
+J33,+ air temperature,2,cv,0.6905,
+J33,+ air temperature,2,fixed,2.2157,0.5803
+J33,+ air temperature,2,updated,1.5021,0.8071
+J33,+ air temperature,2,updated + offset,1.3562,0.8428
+J33,+ FEM (hybrid),0,cv,0.6632,
+J33,+ FEM (hybrid),0,fixed,2.1802,0.5936
+J33,+ FEM (hybrid),0,updated,1.4613,0.8174
+J33,+ FEM (hybrid),0,updated + offset,1.3416,0.8461
+J33,reading 30 days ago,0,baseline,2.0442,0.6427
+J33,same day last year,0,baseline,1.7448,0.7397
+J33,+ FEM (hybrid),1,cv,0.6716,
+J33,+ FEM (hybrid),1,fixed,2.1674,0.5984
+J33,+ FEM (hybrid),1,updated,1.4198,0.8277
+J33,+ FEM (hybrid),1,updated + offset,1.3074,0.8539
+J33,+ FEM (hybrid),2,cv,0.6607,
+J33,+ FEM (hybrid),2,fixed,2.151,0.6045
+J33,+ FEM (hybrid),2,updated,1.4694,0.8154
+J33,+ FEM (hybrid),2,updated + offset,1.3523,0.8437
+J35,notebook inputs,0,cv,1.0164,
+J35,notebook inputs,0,fixed,2.5168,0.5541
+J35,notebook inputs,0,updated,1.8047,0.7707
+J35,notebook inputs,0,updated + offset,1.7212,0.7915
+J35,notebook inputs,1,cv,0.9926,
+J35,notebook inputs,1,fixed,2.5079,0.5573
+J35,notebook inputs,1,updated,1.7689,0.7797
+J35,notebook inputs,1,updated + offset,1.6746,0.8026
+J35,notebook inputs,2,cv,0.9451,
+J35,notebook inputs,2,fixed,2.5036,0.5588
+J35,notebook inputs,2,updated,1.8208,0.7666
+J35,notebook inputs,2,updated + offset,1.7359,0.7879
+J35,+ air temperature,0,cv,0.7245,
+J35,+ air temperature,0,fixed,2.5139,0.5552
+J35,+ air temperature,0,updated,1.7739,0.7785
+J35,+ air temperature,0,updated + offset,1.6619,0.8056
+J35,+ air temperature,1,cv,0.7354,
+J35,+ air temperature,1,fixed,2.4806,0.5668
+J35,+ air temperature,1,updated,1.7298,0.7894
+J35,+ air temperature,1,updated + offset,1.6066,0.8183
+J35,+ air temperature,2,cv,0.7301,
+J35,+ air temperature,2,fixed,2.4711,0.5702
+J35,+ air temperature,2,updated,1.7646,0.7808
+J35,+ air temperature,2,updated + offset,1.6362,0.8116
+J35,+ FEM (hybrid),0,cv,0.7139,
+J35,+ FEM (hybrid),0,fixed,2.4696,0.5707
+J35,+ FEM (hybrid),0,updated,1.7418,0.7864
+J35,+ FEM (hybrid),0,updated + offset,1.6057,0.8185
+J35,reading 30 days ago,0,baseline,2.2303,0.6499
+J35,same day last year,0,baseline,2.0723,0.6977
+J35,+ FEM (hybrid),1,cv,0.7105,
+J35,+ FEM (hybrid),1,fixed,2.475,0.5688
+J35,+ FEM (hybrid),1,updated,1.7431,0.7861
+J35,+ FEM (hybrid),1,updated + offset,1.6021,0.8193
+J35,+ FEM (hybrid),2,cv,0.7159,
+J35,+ FEM (hybrid),2,fixed,2.4677,0.5713
+J35,+ FEM (hybrid),2,updated,1.7551,0.7832
+J35,+ FEM (hybrid),2,updated + offset,1.6027,0.8192
+J37,notebook inputs,0,cv,0.98,
+J37,notebook inputs,0,fixed,2.6471,0.4792
+J37,notebook inputs,0,updated,1.6691,0.793
+J37,notebook inputs,0,updated + offset,1.5484,0.8218
+J37,notebook inputs,1,cv,0.9712,
+J37,notebook inputs,1,fixed,2.6551,0.4761
+J37,notebook inputs,1,updated,1.647,0.7984
+J37,notebook inputs,1,updated + offset,1.5675,0.8174
+J37,notebook inputs,2,cv,0.9498,
+J37,notebook inputs,2,fixed,2.6516,0.4775
+J37,notebook inputs,2,updated,1.6532,0.7969
+J37,notebook inputs,2,updated + offset,1.5478,0.822
+J37,+ air temperature,0,cv,0.7107,
+J37,+ air temperature,0,fixed,2.5112,0.5313
+J37,+ air temperature,0,updated,1.5874,0.8127
+J37,+ air temperature,0,updated + offset,1.3686,0.8608
+J37,+ air temperature,1,cv,0.7295,
+J37,+ air temperature,1,fixed,2.4846,0.5412
+J37,+ air temperature,1,updated,1.566,0.8177
+J37,+ air temperature,1,updated + offset,1.3727,0.86
+J37,+ air temperature,2,cv,0.7097,
+J37,+ air temperature,2,fixed,2.5131,0.5306
+J37,+ air temperature,2,updated,1.5926,0.8115
+J37,+ air temperature,2,updated + offset,1.3966,0.855
+J37,+ FEM (hybrid),0,cv,0.6904,
+J37,+ FEM (hybrid),0,fixed,2.487,0.5403
+J37,+ FEM (hybrid),0,updated,1.5772,0.8151
+J37,+ FEM (hybrid),0,updated + offset,1.3507,0.8644
+J37,reading 30 days ago,0,baseline,2.1636,0.6521
+J37,same day last year,0,baseline,1.9999,0.7028
+J37,+ FEM (hybrid),1,cv,0.6938,
+J37,+ FEM (hybrid),1,fixed,2.4742,0.545
+J37,+ FEM (hybrid),1,updated,1.5667,0.8176
+J37,+ FEM (hybrid),1,updated + offset,1.3719,0.8601
+J37,+ FEM (hybrid),2,cv,0.6889,
+J37,+ FEM (hybrid),2,fixed,2.4987,0.536
+J37,+ FEM (hybrid),2,updated,1.5798,0.8145
+J37,+ FEM (hybrid),2,updated + offset,1.3335,0.8678
+J39,notebook inputs,0,cv,1.1124,
+J39,notebook inputs,0,fixed,2.4034,0.7444
+J39,notebook inputs,0,updated,1.6873,0.874
+J39,notebook inputs,0,updated + offset,1.575,0.8902
+J39,notebook inputs,1,cv,1.0717,
+J39,notebook inputs,1,fixed,2.4179,0.7413
+J39,notebook inputs,1,updated,1.6746,0.8759
+J39,notebook inputs,1,updated + offset,1.6046,0.8861
+J39,notebook inputs,2,cv,1.0599,
+J39,notebook inputs,2,fixed,2.5095,0.7213
+J39,notebook inputs,2,updated,1.6995,0.8722
+J39,notebook inputs,2,updated + offset,1.6386,0.8812
+J39,+ air temperature,0,cv,0.8243,
+J39,+ air temperature,0,fixed,2.2986,0.7662
+J39,+ air temperature,0,updated,1.3888,0.9147
+J39,+ air temperature,0,updated + offset,1.3211,0.9228
+J39,+ air temperature,1,cv,0.8388,
+J39,+ air temperature,1,fixed,2.2823,0.7695
+J39,+ air temperature,1,updated,1.401,0.9132
+J39,+ air temperature,1,updated + offset,1.3324,0.9214
+J39,+ air temperature,2,cv,0.8174,
+J39,+ air temperature,2,fixed,2.3121,0.7634
+J39,+ air temperature,2,updated,1.3949,0.9139
+J39,+ air temperature,2,updated + offset,1.317,0.9232
+J39,+ FEM (hybrid),0,cv,0.8113,
+J39,+ FEM (hybrid),0,fixed,2.2776,0.7705
+J39,+ FEM (hybrid),0,updated,1.3728,0.9166
+J39,+ FEM (hybrid),0,updated + offset,1.3142,0.9236
+J39,reading 30 days ago,0,baseline,2.6926,0.6792
+J39,same day last year,0,baseline,1.8307,0.8517
+J39,+ FEM (hybrid),1,cv,0.814,
+J39,+ FEM (hybrid),1,fixed,2.2773,0.7705
+J39,+ FEM (hybrid),1,updated,1.402,0.913
+J39,+ FEM (hybrid),1,updated + offset,1.3036,0.9248
+J39,+ FEM (hybrid),2,cv,0.7997,
+J39,+ FEM (hybrid),2,fixed,2.3168,0.7625
+J39,+ FEM (hybrid),2,updated,1.4043,0.9127
+J39,+ FEM (hybrid),2,updated + offset,1.367,0.9173

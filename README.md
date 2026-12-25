@@ -7,6 +7,9 @@ The method follows Yang et al. (2022, CMES) on Wuqiangxi Dam.
 **Data:** about 23,000 daily readings at 5 measuring points (J23, J33, J35, J37, J39), 2006-2020.
 **Split:** train on 2006-2017, test on 2018-2020.
 
+**Next step:** [`dam_health/`](dam_health/README.md) adds a finite element model of a gravity dam, a monthly
+updated forecast (RMSE 1.41 mm), early-warning alarms and a remaining-life estimate.
+
 ## Results on the test years
 
 Mean over the 5 points. Models with a random start are averaged over 5 seeds.
